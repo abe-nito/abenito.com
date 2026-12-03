@@ -93,6 +93,36 @@
   .site-header .theme-toggle { position: static; }
   @media (max-width: 600px) { .nav-icons { margin: 0 0 0 -10px; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Portfolio password popup */
+  dialog {
+    position: fixed; border: 0; border-radius: 12px; padding: 2rem; width: min(26.25rem, calc(100vw - 2rem));
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    box-shadow: 0 24px 48px rgba(20, 20, 20, 0.18), 0 2px 6px rgba(20, 20, 20, 0.08);
+  }
+  dialog::backdrop { background: rgba(20, 20, 20, 0.32); }
+  dialog h2 { font-size: 1.625rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 1.5rem; }
+  dialog label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+  dialog input {
+    width: 100%; height: 48px; padding: 0 0.875rem; font: inherit; font-size: 1rem;
+    border: 1px solid #808080; border-radius: 8px; background: var(--field); color: var(--ink);
+  }
+  dialog input[aria-invalid="true"] { border: 2px solid var(--error); }
+  .pw-error { color: var(--error); margin: 0.5rem 0 0; font-size: 0.875rem; }
+  .pw-submit {
+    margin-top: 0.75rem; width: 100%; height: 48px; font: inherit; font-size: 1rem; font-weight: 500;
+    border: 0; border-radius: 8px; background: var(--ink); color: var(--bg); cursor: pointer;
+  }
+  .pw-submit:hover { background: var(--link); }
+  .pw-x {
+    position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 22px; color: var(--ink); cursor: pointer;
+  }
+  .pw-x:hover { background: rgba(20, 20, 20, 0.08); }
+  .pw-foot { margin: 1.25rem 0 0; padding-top: 1.125rem; border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+  .pw-foot a { color: var(--ink); text-underline-offset: 0.18em; }
+  .pw-foot a:hover { color: var(--link); }
+  @media (max-width: 600px) { .pw-foot a { display: block; width: fit-content; margin-top: 0.25rem; } }
+  [data-theme="dark"] .pw-x:hover { background: rgba(255, 255, 255, 0.08); }
 </style>
 </head>
 <body>
@@ -100,7 +130,7 @@
   <a class="home" href="./">Abe Nito</a>
   <nav class="site-nav" aria-label="Site">
     <a href="about.html" aria-current="page" onclick="track('about_click', {location: 'nav'})">About</a>
-    <a href="portfolio.html" onclick="track('portfolio_open', {location: 'nav'})">Portfolio</a>
+    <a href="portfolio.html" data-portfolio>Portfolio</a>
     <a href="resume.pdf" target="_blank" rel="noopener" onclick="track('resume_click', {location: 'nav'})">Resume<span class="sr-only"> (opens in a new tab)</span></a>
     <span class="nav-icons">
       <a class="icon-link" href="mailto:hello@abenito.com" aria-label="Email" title="Email" onclick="track('email_click', {location: 'nav'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg></a>
@@ -122,6 +152,54 @@
   <p class="note"><i lang="tl">Kamusta?</i> — “How are you?” in Tagalog. A familiar greeting from the place that raised me.</p>
   <p class="say">Say hello at <a href="mailto:hello@abenito.com" onclick="track('email_click', {location: 'about'})">hello@abenito.com</a>.</p>
 </main>
+<dialog id="pw-dialog" aria-labelledby="pw-title">
+  <button type="button" class="pw-x" id="pw-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+  <form id="pw-form">
+    <h2 id="pw-title">Portfolio</h2>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required aria-describedby="pw-error">
+    <p class="pw-error" id="pw-error" role="alert" hidden></p>
+    <button type="submit" class="pw-submit">View portfolio</button>
+    <p class="pw-foot">No password? <a href="mailto:hello@abenito.com?subject=Portfolio%20access" onclick="track('request_access', {location: 'popup'})">Email hello@abenito.com for access</a></p>
+  </form>
+</dialog>
+<script>
+  // Simple gate for casual visitors only. Not real security.
+  (function () {
+    var HASH = "73a2af8864fc500fa49048bf3003776c19938f360e56bd03663866fb3087884a";
+    var dlg = document.getElementById("pw-dialog"), input = document.getElementById("pw"), err = document.getElementById("pw-error");
+    var onOk = null, onCancel = null, passed = false;
+    async function sha256(t) {
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    window.openPortfolioGate = function (ok, cancel, where) {
+      onOk = ok; onCancel = cancel; passed = false;
+      track("portfolio_open", {location: where});
+      err.hidden = true; input.removeAttribute("aria-invalid"); input.value = "";
+      dlg.showModal(); input.focus();
+    };
+    document.getElementById("pw-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("close", function () { if (!passed && onCancel) onCancel(); });
+    document.getElementById("pw-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (await sha256(input.value.trim()) === HASH) {
+        passed = true; track("portfolio_unlocked", {location: "about_nav"}); dlg.close(); if (onOk) onOk();
+      } else {
+        track("portfolio_wrong_password");
+        err.textContent = "That password didn't work. Check it and try again.";
+        err.hidden = false; input.setAttribute("aria-invalid", "true"); input.select();
+      }
+    });
+    document.querySelector("[data-portfolio]").addEventListener("click", function (e) {
+      e.preventDefault();
+      openPortfolioGate(function () {
+        try { sessionStorage.setItem("portfolio-pass", "1"); } catch (e) {}
+        setTimeout(function () { location.href = "portfolio.html"; }, 150);
+      }, null, "about_nav");
+    });
+  })();
+</script>
 <script>
   (function () {
     var b = document.querySelector(".theme-toggle"), r = document.documentElement;
