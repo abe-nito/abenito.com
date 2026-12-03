@@ -184,7 +184,6 @@
   var HASH = "73a2af8864fc500fa49048bf3003776c19938f360e56bd03663866fb3087884a";
   var dlg = document.getElementById("pw-dialog"), input = document.getElementById("pw"), err = document.getElementById("pw-error");
   document.querySelector(".open-pw").addEventListener("click", function () {
-    try { if (sessionStorage.getItem("portfolio") === "1") { location.href = "portfolio.html"; return; } } catch (e) {}
     track("portfolio_open"); err.hidden = true; input.removeAttribute("aria-invalid"); input.value = ""; dlg.showModal(); input.focus();
   });
   document.getElementById("pw-close").addEventListener("click", function () { dlg.close(); });
@@ -195,7 +194,7 @@
   document.getElementById("pw-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     if (await sha256(input.value.trim()) === HASH) {
-      try { sessionStorage.setItem("portfolio", "1"); } catch (e) {}
+      try { sessionStorage.setItem("portfolio-pass", "1"); } catch (e) {}
       track("portfolio_unlocked", {location: "popup"});
       setTimeout(function () { location.href = "portfolio.html"; }, 150);
     } else {

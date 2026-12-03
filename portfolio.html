@@ -231,7 +231,12 @@
   var HASH = "73a2af8864fc500fa49048bf3003776c19938f360e56bd03663866fb3087884a";
   var gate = document.getElementById("gate"), content = document.getElementById("content");
   function unlock() { gate.hidden = true; content.hidden = false; document.body.classList.add("unlocked"); }
-  try { if (sessionStorage.getItem("portfolio") === "1") unlock(); } catch (e) {}
+  // Ask for the password on every visit. The home page popup hands over a one-time pass.
+  try {
+    sessionStorage.removeItem("portfolio");
+    if (sessionStorage.getItem("portfolio-pass") === "1") { sessionStorage.removeItem("portfolio-pass"); unlock(); }
+  } catch (e) {}
+  window.addEventListener("pageshow", function (e) { if (e.persisted && gate.hidden) location.reload(); });
   async function sha256(t) {
     var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
@@ -240,7 +245,6 @@
     e.preventDefault();
     var input = document.getElementById("pw"), err = document.getElementById("error");
     if (await sha256(input.value.trim()) === HASH) {
-      try { sessionStorage.setItem("portfolio", "1"); } catch (e) {}
       track("portfolio_unlocked", {location: "portfolio_page"});
       err.textContent = ""; unlock(); document.getElementById("content-title").focus();
     } else {
