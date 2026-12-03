@@ -57,9 +57,6 @@
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
   [hidden] { display: none !important; }
   body.unlocked main { max-width: 84rem; width: 100%; margin: 0 auto; justify-content: flex-start; }
-  .top { display: flex; justify-content: space-between; gap: 1rem; }
-  .top a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.5rem 0; }
-  .top a:hover { color: var(--link); }
   #content h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 0.95; margin: clamp(3rem, 8vw, 5rem) 0 clamp(1rem, 3vw, 2rem); }
   .intro { margin: 0; max-width: 34rem; font-size: 1.125rem; color: var(--muted); }
   .intro a { color: var(--ink); }
@@ -81,7 +78,6 @@
   :root { --body: #3E4A45; --hl: #0B5CAD; --faint: #BDBDBD; --tag: #C2C2BE; }
   [data-theme="dark"] { --body: #C9CECB; --hl: #7FB0EE; --faint: #4A4D4B; --tag: #4A4D4B; }
   @media (max-width: 700px) { .num { position: static; margin: 0 0 0.75rem; font-size: 1.5rem; } }
-  .top { padding-right: 44px; }
 
   .ga-notice {
     position: fixed; left: 1rem; bottom: 1rem; z-index: 5; max-width: 22rem;
@@ -116,10 +112,37 @@
   .ga-notice { background: var(--card) !important; color: var(--ink) !important; border-color: var(--rule) !important; }
   .ga-notice button { border-color: var(--ink) !important; background: var(--ink) !important; color: var(--bg) !important; }
   .ga-notice button.ga-out { background: transparent !important; color: var(--ink) !important; border-color: var(--rule) !important; }
+  /* Site nav (inner pages) */
+  .site-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
+  .site-header .home { display: inline-block; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.5rem 0; }
+  .site-header .home:hover { color: var(--link); }
+  .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem clamp(1rem, 2.5vw, 1.75rem); }
+  .site-nav > a { color: var(--ink); text-decoration: none; padding: 0.5rem 0; }
+  .site-nav > a:hover, .icon-link:hover { color: var(--link); }
+  .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+  .nav-icons { display: inline-flex; align-items: center; gap: 0.125rem; margin-right: -10px; }
+  .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; color: var(--ink); }
+  .site-header .theme-toggle { position: static; }
+  @media (max-width: 600px) { .nav-icons { margin: 0 0 0 -10px; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header { width: 100%; max-width: 84rem; margin: 0 auto; }
 </style>
 </head>
 <body>
-<button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+<header class="site-header">
+  <a class="home" href="./">Abe Nito</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="about.html" onclick="track('about_click', {location: 'nav'})">About</a>
+    <a href="portfolio.html" aria-current="page" onclick="track('portfolio_open', {location: 'nav'})">Portfolio</a>
+    <a href="resume.pdf" target="_blank" rel="noopener" onclick="track('resume_click', {location: 'nav'})">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+    <span class="nav-icons">
+      <a class="icon-link" href="mailto:hello@abenito.com" aria-label="Email" title="Email" onclick="track('email_click', {location: 'nav'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg></a>
+      <a class="icon-link" href="https://www.linkedin.com/in/abenito/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn" onclick="track('linkedin_click', {location: 'nav'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      <a class="icon-link" href="https://www.instagram.com/abenito_/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram" onclick="track('instagram_click', {location: 'nav'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+    </span>
+  </nav>
+</header>
 <main>
   <section id="gate" aria-labelledby="gate-title">
     <h1 id="gate-title">Portfolio</h1>
@@ -137,7 +160,6 @@
   </section>
 
   <section id="content" aria-labelledby="content-title" hidden>
-    <nav class="top" aria-label="Site"><a href="./">Abe Nito</a><a href="about.html" onclick="track('about_click', {location: 'portfolio'})">About</a></nav>
     <h1 id="content-title" tabindex="-1">Portfolio</h1>
     <p class="intro">Case studies shared on request — <a href="mailto:hello@abenito.com?subject=Case%20studies" onclick="track('request_access', {location: 'portfolio_intro'})">hello@abenito.com</a></p>
       <article class="project">

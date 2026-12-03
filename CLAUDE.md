@@ -14,12 +14,13 @@ Personal site for Abe Nito, product designer at Microsoft (Vancouver). Hosted on
 - Copy: "I'm Abe Nito / — product designer at Microsoft" (line break before the dash, no period)
 - Links, in this order: About (about.html), Portfolio ("View" opens a password popup; correct password goes to portfolio.html; popup has a "No password? Email hello@abenito.com for access" mailto link), Resume (resume.pdf, opens in a new tab), LinkedIn (linkedin.com/in/abenito, opens in a new tab), Email (hello@abenito.com).
 - Style: Helvetica ("Helvetica Neue", Helvetica, Arial), a soft light grey background (#F4F4F2), dark text (#14211D), thin lines between links, and a black circle SVG favicon. Portfolio highlight blue #0B5CAD.
+- Inner pages (About, Portfolio) have a top nav: "Abe Nito" (home) on the left; About, Portfolio, Resume, then Email / LinkedIn / Instagram (instagram.com/abenito_) icons and the theme toggle on the right. Current page is underlined. The home page has no nav, just the theme toggle.
 - Dark mode on every page: follows the device setting, with a moon/sun toggle top-right (saved in localStorage "theme"). Dark colors: bg #171817, text #EDEDEB, muted #A1A8A5, highlight #7FB0EE. Colors are CSS variables under `[data-theme="dark"]`.
 
 ## Analytics
 - Google Analytics 4, Measurement ID `G-T7JPN658FL`, on both pages (gtag snippet at the top of `<head>`). Keep it on any new page.
 - A small bottom-left notice ("OK" / "Opt out") stores the choice in localStorage and updates consent mode. Ads storage is always denied.
-- Custom events: `portfolio_open`, `portfolio_unlocked`, `portfolio_wrong_password`, `resume_click`, `email_click`, `linkedin_click`, `request_access`, `about_click`, `theme_toggle`. Use `track('name')` for new ones.
+- Custom events: `portfolio_open`, `portfolio_unlocked`, `portfolio_wrong_password`, `resume_click`, `email_click`, `linkedin_click`, `request_access`, `about_click`, `theme_toggle`, `instagram_click`. Use `track('name')` for new ones.
 
 ## How to work
 - Change only what Abe asks. Don't redesign or switch fonts unless asked.
