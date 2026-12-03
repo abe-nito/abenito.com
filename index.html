@@ -20,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T7JPN658FL"></script>
 <style>
   :root {
-    --bg: #FFFADB;
+    --bg: #F1EADD;
     --ink: #14211D;
     --muted: #56655F;
     --rule: #C9D2CB;
@@ -110,12 +110,13 @@
     background: transparent; border: 0; border-radius: 22px; color: var(--ink); cursor: pointer;
   }
   .pw-x:hover { background: rgba(20, 33, 29, 0.06); }
-  .pw-foot { margin: 1.25rem 0 0; padding-top: 1.125rem; border-top: 1px solid #E6DFB8; font-size: 0.875rem; color: var(--muted); }
+  .pw-foot { margin: 1.25rem 0 0; padding-top: 1.125rem; border-top: 1px solid #DDD3C2; font-size: 0.875rem; color: var(--muted); }
   .pw-foot a { color: var(--ink); text-underline-offset: 0.18em; }
   .pw-foot a:hover { color: var(--link); }
   @media (max-width: 600px) { .pw-foot a { display: block; width: fit-content; margin-top: 0.25rem; } }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
   a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ga-notice {
     position: fixed; left: 1rem; bottom: 1rem; z-index: 5; max-width: 22rem;
     display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
@@ -126,7 +127,7 @@
   .ga-notice p { margin: 0; flex: 1 1 100%; }
   .ga-notice button {
     font: inherit; font-weight: 500; min-height: 44px; padding: 0 0.9rem; border-radius: 6px; cursor: pointer;
-    border: 1px solid #14211D; background: #14211D; color: #FFFADB;
+    border: 1px solid #14211D; background: #14211D; color: #F1EADD;
   }
   .ga-notice button.ga-out { background: transparent; color: #14211D; border-color: #C9D2CB; }
   .ga-notice[hidden] { display: none; }
@@ -139,8 +140,8 @@
   <ul class="actions">
     <li><a href="about.html" onclick="track('about_click')">About <span>Read</span></a></li>
     <li><button type="button" class="open-pw" aria-haspopup="dialog">Portfolio <span>View</span></button></li>
-    <li><a href="resume.pdf" onclick="track('resume_click')">Resume <span>PDF</span></a></li>
-    <li><a href="https://www.linkedin.com/in/abenito/" onclick="track('linkedin_click')">LinkedIn <span>/in/abenito</span></a></li>
+    <li><a href="resume.pdf" target="_blank" rel="noopener" onclick="track('resume_click')">Resume <span>PDF<span class="sr-only"> (opens in a new tab)</span></span></a></li>
+    <li><a href="https://www.linkedin.com/in/abenito/" target="_blank" rel="noopener" onclick="track('linkedin_click')">LinkedIn <span>/in/abenito<span class="sr-only"> (opens in a new tab)</span></span></a></li>
     <li><a href="mailto:hello@abenito.com" onclick="track('email_click')">Email <span>hello@abenito.com</span></a></li>
   </ul>
 </main>

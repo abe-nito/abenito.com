@@ -5,15 +5,15 @@ Personal site for Abe Nito, product designer at Microsoft (Vancouver). Hosted on
 ## Files
 - `index.html`: the home page, plain HTML/CSS. No frameworks or build step.
 - `portfolio.html`: the portfolio, behind a simple client-side password (SHA-256 hash in the page; not real security, so nothing confidential goes in it). Same styles as the home page.
-- `about.html`: About page (bio) with a circle-cropped portrait (`abe.png`, transparent PNG) above the heading. Same styles and analytics as the home page; "Abe Nito" at top links home.
+- `about.html`: About page (bio) with a circle-cropped black-and-white portrait (`abe-portrait.png`, transparent PNG) above the heading. Same styles and analytics as the home page; "Abe Nito" at top links home.
 - `resume.pdf`: linked from the page. File names are case-sensitive, so keep it exactly `resume.pdf`.
 - `CNAME`: contains `abenito.com`. Never delete or edit it.
 
 ## Current design
 - A "work in progress" home page. The headline animates between "Hello" and "Kamusta" (it respects reduced motion).
 - Copy: "I'm Abe Nito / — product designer at Microsoft" (line break before the dash, no period)
-- Links, in this order: About (about.html), Portfolio ("View" opens a password popup; correct password goes to portfolio.html; popup has a "No password? Email hello@abenito.com for access" mailto link), Resume (resume.pdf), LinkedIn (linkedin.com/in/abenito), Email (hello@abenito.com).
-- Style: Helvetica ("Helvetica Neue", Helvetica, Arial), a very light canary yellow background (#FFFADB), dark text (#14211D), thin lines between links, and a black circle SVG favicon.
+- Links, in this order: About (about.html), Portfolio ("View" opens a password popup; correct password goes to portfolio.html; popup has a "No password? Email hello@abenito.com for access" mailto link), Resume (resume.pdf, opens in a new tab), LinkedIn (linkedin.com/in/abenito, opens in a new tab), Email (hello@abenito.com).
+- Style: Helvetica ("Helvetica Neue", Helvetica, Arial), a warm beige background (#F1EADD), dark text (#14211D), thin lines between links, and a black circle SVG favicon.
 
 ## Analytics
 - Google Analytics 4, Measurement ID `G-T7JPN658FL`, on both pages (gtag snippet at the top of `<head>`). Keep it on any new page.
